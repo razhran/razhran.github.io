@@ -1,0 +1,318 @@
+/* RAZHRAN.CV — Projects */
+
+/* Projects catalogue */
+
+#projects {
+  max-width: 1100px;
+  padding-bottom: 64px;
+}
+
+.catalog-label {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 0 16px;
+}
+
+.catalog-featured {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 46px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+
+.catalog-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform .24s,border-color .24s,box-shadow .24s;
+}
+
+.catalog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shade);
+}
+
+.catalog-card:active {
+  transform: scale(.985);
+}
+
+.catalog-card.is-featured {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  min-height: 290px;
+}
+
+.catalog-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: color-mix(in srgb,var(--project-color) 17%,var(--surface));
+  color: var(--project-color);
+  isolation: isolate;
+}
+
+.is-featured .catalog-cover {
+  aspect-ratio: auto;
+  min-height: 260px;
+}
+
+.catalog-cover img,.work-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.catalog-card:hover img {
+  transform: scale(1.035);
+}
+
+.catalog-cover .cover-mark {
+  font-size: clamp(42px,7vw,88px);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1;
+  direction: ltr;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb,currentColor 18%,transparent);
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 25%;
+  background: color-mix(in srgb,var(--surface) 55%,transparent);
+  box-shadow: 0 12px 28px #0000000c;
+  transition: transform .35s;
+}
+
+.catalog-card:hover .cover-mark {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.cover-note {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-start: 14px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.catalog-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.is-featured .catalog-body {
+  padding: 30px;
+  justify-content: center;
+}
+
+.catalog-meta {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  width: 100%;
+}
+
+.catalog-meta time {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-tag {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.catalog-body h2,.catalog-body h3 {
+  font-size: 22px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.is-featured .catalog-body h2 {
+  font-size: 36px;
+}
+
+.catalog-body p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.catalog-more {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: auto;
+  padding-top: 7px;
+}
+
+.catalog-more svg {
+  width: 17px;
+  height: 17px;
+  transition: transform .2s;
+}
+
+.catalog-card:hover .catalog-more svg {
+  transform: translate(2px,-2px);
+}
+
+.catalog-empty {
+  padding: 24px 0;
+  color: var(--muted);
+}
+
+.home-generated-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-preview .cover-mark {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--project-color);
+}
+
+@media(max-width:1050px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .is-featured .catalog-body {
+    padding: 24px;
+  }
+}
+
+@media(max-width:767px) {
+  #projects {
+    padding-bottom: 35px;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .catalog-featured {
+    margin-bottom: 30px;
+  }
+  .catalog-card.is-featured {
+    display: flex;
+    min-height: 0;
+  }
+  .is-featured .catalog-cover {
+    aspect-ratio: 16/9;
+    min-height: 0;
+  }
+  .catalog-cover {
+    aspect-ratio: 16/8.5;
+  }
+  .catalog-body,.is-featured .catalog-body {
+    padding: 17px;
+    gap: 9px;
+  }
+  .is-featured .catalog-body h2 {
+    font-size: 27px;
+  }
+  .catalog-label {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .catalog-cover .cover-mark {
+    width: 32%;
+    max-width: 110px;
+  }
+  .catalog-meta {
+    font-size: 11px;
+  }
+  .catalog-body h3 {
+    font-size: 20px;
+  }
+}
+
+/* Compact touch-first project gallery */
+
+.catalog-swipe-hint {
+  display: none;
+}
+
+@media(max-width:767px) {
+  #projects .catalog-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    padding: 2px 1px 12px;
+    scroll-padding-inline: 1px;
+    align-items: stretch;
+    -webkit-overflow-scrolling: touch;
+  }
+  #projects .catalog-grid:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  #projects .catalog-grid .catalog-card {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    min-width: 0;
+  }
+  #projects .catalog-grid:has(> :only-child) {
+    grid-auto-columns: 100%;
+  }
+  #projects .catalog-grid:has(> :only-child) .catalog-card {
+    width: auto;
+    max-width: none;
+  }
+  #projects .catalog-swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    margin: -5px 0 10px;
+  }
+  #projects .catalog-grid .catalog-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  #projects .catalog-grid .catalog-card:active {
+    transform: scale(.985);
+  }
+  #projects .catalog-grid .catalog-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+}
