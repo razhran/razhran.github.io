@@ -28,6 +28,16 @@ function projectCover(p, home = false) {
     cover.style.setProperty('--project-color', p.color || '#667899');
     const mark = make('span', 'cover-mark', p.mark || localized(p.title).slice(0, 2));
     cover.append(mark);
+    if (p.icon) {
+        const icon = make('img', 'project-brand-icon');
+        icon.alt = '';
+        icon.loading = 'lazy';
+        icon.decoding = 'async';
+        icon.addEventListener('load', () => { mark.classList.add('has-brand-icon'); mark.firstChild && mark.firstChild.nodeType === 3 && mark.firstChild.remove(); });
+        icon.addEventListener('error', () => icon.remove());
+        mark.append(icon);
+        icon.src = p.icon;
+    }
     if (!home)
         cover.append(make('span', 'cover-note', tr('غلاف تجريبي', 'Placeholder cover')));
     if (p.cover) {

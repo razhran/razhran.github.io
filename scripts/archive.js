@@ -7,11 +7,11 @@ function archiveNode(tag,text,cls){const e=document.createElement(tag);if(text)e
 function archiveImage(src,alt){const img=archiveNode('img');img.src=src;img.alt=alt||'';img.loading='lazy';return img;}
 function archiveLink(b,cls='archive-link'){const a=archiveNode('a',archiveText(b.title||b),cls);a.href=b.url;if(b.download)a.download='';return a;}
 const archiveStatusPresets={
-  'overwatch':'assets/archive/presets/overwatch.svg',
-  'him-songs':'assets/archive/presets/him-songs.svg',
-  'roblox':'assets/archive/presets/roblox.svg',
-  'adobe-design':'assets/archive/presets/adobe-design.svg',
-  'vscode':'assets/archive/presets/vscode.svg'
+  'overwatch':'assets/archive/presets/overwatch.webp',
+  'him-songs':'assets/archive/presets/him-songs.webp',
+  'roblox':'assets/archive/presets/roblox.webp',
+  'adobe-design':'assets/archive/presets/adobe-design.webp',
+  'vscode':'assets/archive/presets/vscode.webp'
 };
 function archiveRender(){
  const result=$('#archive-result'),msg=$('#archive-message');result.replaceChildren();result.hidden=true;msg.textContent='';if(!archiveCode)return;
@@ -29,34 +29,22 @@ function archiveRender(){
  if(x.tool==='color'){const box=archiveNode('div','','archive-color-tool'),swatch=archiveNode('div','','color-swatch'),input=archiveNode('input'),out=archiveNode('output','#3159DB'),b=archiveNode('button',tr('نسخ اللون','Copy color'),'archive-link');input.type='color';input.value='#3159db';input.setAttribute('aria-label',tr('اختر لونًا','Pick color'));input.oninput=()=>{swatch.style.background=input.value;out.textContent=input.value.toUpperCase();};b.onclick=()=>copy(out.textContent);input.oninput();box.append(swatch,input,out,b);result.append(box);}
  for(const b of x.buttons||[])result.append(archiveLink(b));const share=archiveNode('button',tr('نسخ رابط المحتوى','Copy content link'),'archive-copy');share.type='button';share.onclick=()=>copy('https://razhran.cv/?code='+encodeURIComponent(x.code)+'#archive');result.append(share);
 }
-function archiveEligible(){return activeMode()==='personal'&&document.documentElement.dataset.page==='archive'&&!document.hidden;}
+function archiveEligible(){return activeMode()==='personal'&&document.documentElement.dataset.page==='home'&&!document.hidden;}
 
+const presenceText=v=>typeof v==='string'?v:(v?.en||v?.ar||'');
 function archiveStatusRender(){
- clearTimeout(archiveExpiry);const box=$('#archive-status'),state=archiveState;const expires=state?.expiresAt?Date.parse(state.expiresAt):Infinity;
- const visible=archiveEligible()&&state?.visible===true&&expires>Date.now();box.hidden=!visible;if(!visible){$('#status-poster').removeAttribute('src');return;}
- const kinds={song:['أستمع الآن','Listening now'],movie:['أشاهد الآن','Watching now'],series:['أتابع الآن','Watching now'],game:['ألعب الآن','Playing now'],general:['حالتي الآن','Right now']};
- const kind=Object.prototype.hasOwnProperty.call(kinds,state.kind)?state.kind:'general';
- const ended=Date.parse(state.endedAt);const started=Date.parse(state.startedAt||state.updatedAt);const isEnded=Number.isFinite(ended);
- $('#status-kind').textContent=isEnded?tr('آخر نشاط','Last activity'):tr(...kinds[kind]);
- box.style.setProperty('--status-color', isEnded ? '#8A8FA3' : '#24c26a');
- $('#status-text').textContent=archiveText(state.title)||archiveText(state);
- $('#status-platform').textContent=state.platform||'';
- $('#status-platform').hidden=!state.platform;
- $('#status-comment').textContent=archiveText(state.comment);
- $('#status-comment').hidden=!archiveText(state.comment);
- const poster=$('#status-poster');
- const presetSrc=archiveStatusPresets[state.posterPreset||'']||'';
- const src=/^https:\/\/i\.postimg\.cc\//i.test(state.imageUrl||'')?state.imageUrl:presetSrc;
- if(src){poster.hidden=false;if(poster.getAttribute('src')!==src)poster.src=src;} else {poster.hidden=true;poster.removeAttribute('src');}
- poster.onerror=()=>{poster.hidden=true;poster.removeAttribute('src');};
- const secs=Math.max(0,Math.floor((Date.now()-(isEnded?ended:started))/1000));
- if(isEnded){
-   const n=secs<60?0:secs<3600?Math.floor(secs/60):secs<86400?Math.floor(secs/3600):Math.floor(secs/86400);
-   $('#status-time').textContent=n===0?tr('منذ لحظات','Just now'):tr('منذ حوالي '+n+' '+(secs<3600?'دقيقة':secs<86400?'ساعة':'يوم'),'About '+n+' '+(secs<3600?'min':secs<86400?'hr':'day')+' ago');
- } else {
-   const clock=[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60].map(n=>String(n).padStart(2,'0')).join(':');
-   $('#status-time').textContent=clock;
- }
+ clearTimeout(archiveExpiry);const box=$('#archive-status'),state=archiveState,poster=$('#status-poster'),art=poster.parentElement;
+ const expires=state?.expiresAt?Date.parse(state.expiresAt):Infinity;
+ box.hidden=!(archiveEligible()&&state?.visible===true&&expires>Date.now());if(box.hidden)return;
+ const ended=Date.parse(state.endedAt),started=Date.parse(state.startedAt||state.updatedAt),isEnded=Number.isFinite(ended);
+ const presets={overwatch:'PLAYING NOW',roblox:'PLAYING NOW','him-songs':'LISTENING TO','adobe-design':'DESIGNING IN',vscode:'WORKING IN'},kinds={song:'LISTENING TO',game:'PLAYING NOW',movie:'WATCHING',series:'WATCHING',general:'CURRENT ACTIVITY'};
+ box.dataset.ended=String(isEnded);$('#status-kind').textContent=isEnded?'LAST ACTIVITY':(Object.hasOwn(presets,state.posterPreset)?presets[state.posterPreset]:Object.hasOwn(kinds,state.kind)?kinds[state.kind]:'CURRENT ACTIVITY');
+ $('#status-text').textContent=presenceText(state.title)||presenceText(state);
+ for(const [id,value] of [['status-platform',presenceText(state.platform)],['status-comment',presenceText(state.comment)]]){const el=$('#'+id);el.textContent=value;el.hidden=!value;}
+ const src=/^https:\/\/i\.postimg\.cc\//i.test(state.imageUrl||'')?state.imageUrl:(Object.hasOwn(archiveStatusPresets,state.posterPreset)?archiveStatusPresets[state.posterPreset]:'');
+ if(poster.dataset.source!==src){poster.dataset.source=src;art.hidden=!src;poster.hidden=!src;art.dataset.shape=['adobe-design','vscode'].includes(state.posterPreset)&&!state.imageUrl?'square':'portrait';poster.onload=()=>{art.dataset.shape=poster.naturalWidth/poster.naturalHeight>=.88?'square':'portrait';art.hidden=false;};poster.onerror=()=>{art.hidden=true;};if(src)poster.src=src;else poster.removeAttribute('src');}
+ const secs=Math.max(0,Math.floor((Date.now()-(isEnded?ended:started))/1000));$('#status-live').hidden=isEnded;
+ $('#status-time').textContent=!Number.isFinite(secs)?'':isEnded?(secs<60?'Just now':secs<3600?Math.floor(secs/60)+'m ago':secs<86400?Math.floor(secs/3600)+'h ago':Math.floor(secs/86400)+'d ago'):[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60].map(n=>String(n).padStart(2,'0')).join(':');
  archiveExpiry=setTimeout(archiveStatusRender,1000);
 }
 
