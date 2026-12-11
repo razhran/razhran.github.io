@@ -1,4 +1,4 @@
-# RAZHRAN.CV — V1.0.0
+# RAZHRAN.CV — V1.1
 
 موقع رائد الزهراني الشخصي. واجهة بروفايل للجوال وبورتفوليو للكمبيوتر والآيباد، بالعربية والإنجليزية. موقع ثابت بلا باك إند أو خطوة بناء.
 
@@ -43,3 +43,9 @@ docs/
 - رقم الهاتف والبريد في الموقع قابلان للاطلاع من المصدر. إخفاء الرقم في الشخصي ليس حماية أمنية. لا توجد وثائق شهادات أصلية مرفقة.
 - الثيم واللغة محفوظان في `localStorage` على نفس أصل الموقع. التحكم بالثيم للجوال فقط، والتفضيل المحفوظ يطبّق على كل المقاسات.
 - روابط الأقسام داخل الموقع تعتمد على hash مثل `#designs`، فلا تحتاج قواعد إعادة توجيه خاصة بالخادم.
+
+## Archive and live status
+- `data/archive.js`: nine sample entries (9001–9009), dates, URLs and content blocks. See `docs/ARCHIVE.md`.
+- `scripts/archive.js` and `styles/archive.css`: public archive UI, status rendering and media viewer.
+- `assets/archive/`: sample resources and artwork.
+- Media status uses the existing public RAZHRAN Control endpoint. Deployment of the D1 upgrade was reported by Work; live connectivity must be verified after publishing. Do not publish private keys or the control upgrade in this public repository.
