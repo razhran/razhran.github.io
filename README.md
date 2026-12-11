@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/brand/signature.png" alt="Raed AlZahrani signature" width="150" />
-  <h1>RAZHRAN Portfolio</h1>
+  <h1>RAZHRAN.CV</h1>
   <p><strong>Personal identity. Creative work. Professional journey.</strong></p>
   <p>A bilingual personal website and digital portfolio by Raed AlZahrani.</p>
   <a href="https://razhran.cv"><img alt="Live website" src="https://img.shields.io/badge/Website-razhran.cv-18181b?style=flat-square"></a>
@@ -200,3 +200,7 @@ Public availability of this repository does not grant permission to reuse person
 ### V1.1.3
 
 Personal profiles now link to [YouTube (@8epb)](https://www.youtube.com/@8epb) instead of Discord. The presence card remains unchanged from V1.1.2.
+
+
+### V1.1.4
+Responsive project cover alignment and Arabic typography fallback. Thmanyah Sans is used when installed locally; IBM Plex Sans Arabic is the web fallback. No Thmanyah font files are distributed.
