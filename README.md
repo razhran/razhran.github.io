@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/brand/signature.png" alt="Raed AlZahrani signature" width="150" />
-  <h1>RAZHRAN.CV</h1>
+  <h1>RAZHRAN Portfolio</h1>
   <p><strong>Personal identity. Creative work. Professional journey.</strong></p>
   <p>A bilingual personal website and digital portfolio by Raed AlZahrani.</p>
   <a href="https://razhran.cv"><img alt="Live website" src="https://img.shields.io/badge/Website-razhran.cv-18181b?style=flat-square"></a>
