@@ -4,6 +4,7 @@
 window.PROJECTS = [
   {
     "id": "portal",
+    "icon": "assets/projects/portal-icon.webp",
     "title": {
       "ar": "مدخل",
       "en": "Portal"
@@ -32,6 +33,7 @@ window.PROJECTS = [
   },
   {
     "id": "darahim",
+    "icon": "assets/projects/darahim-icon.webp",
     "title": {
       "ar": "دراهم",
       "en": "Darahim"
@@ -60,6 +62,7 @@ window.PROJECTS = [
   },
   {
     "id": "tamm",
+    "icon": "assets/projects/tamm-icon.webp",
     "title": {
       "ar": "تَمّ",
       "en": "TAMM"
@@ -88,6 +91,7 @@ window.PROJECTS = [
   },
   {
     "id": "talagh",
+    "icon": "assets/projects/talagh-icon.png",
     "title": {
       "ar": "Talagh",
       "en": "Talagh"
@@ -144,6 +148,7 @@ window.PROJECTS = [
   },
   {
     "id": "andus",
+    "icon": "assets/projects/andus-icon.webp",
     "title": {
       "ar": "ANDUS",
       "en": "ANDUS"
