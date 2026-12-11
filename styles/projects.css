@@ -320,3 +320,20 @@
 /* Original project marks, preserving existing cover motion. */
 .cover-mark.has-brand-icon { padding:0; overflow:hidden; }
 .cover-mark .project-brand-icon { position:static !important; width:100% !important; height:100% !important; object-fit:contain !important; display:block; border-radius:inherit; transform:none !important; }
+
+/* V1.1.4 — explicit centering, independent of grid intrinsic sizing. */
+.catalog-cover, .work-preview { display:flex; align-items:center; justify-content:center; min-width:0; }
+.catalog-cover .cover-mark, .work-preview .cover-mark { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:clamp(78px,32%,132px); height:auto; aspect-ratio:1; display:grid; place-items:center; flex:none; margin:0; border-radius:24%; overflow:hidden; }
+.is-featured .catalog-cover .cover-mark {width:clamp(100px,34%,152px);}
+.work-preview .cover-mark {width:clamp(64px,35%,92px);}
+.catalog-card:hover .cover-mark, .work:hover .cover-mark {transform:translate(-50%,-50%) rotate(-5deg) scale(1.05);}
+.cover-mark.has-brand-icon {background:transparent;border:0;}
+.cover-mark .project-brand-icon {width:100%!important;height:100%!important;object-fit:contain!important;}
+@media(max-width:767px){
+ .catalog-cover {aspect-ratio:16/9; min-height:0;}
+ .is-featured .catalog-cover {aspect-ratio:16/9;min-height:0;}
+ .catalog-cover .cover-mark,.is-featured .catalog-cover .cover-mark {width:clamp(76px,29%,108px);}
+ .catalog-card:hover .cover-mark,.work:hover .cover-mark {transform:translate(-50%,-50%);}
+ .catalog-card:active .cover-mark,.work:active .cover-mark {transform:translate(-50%,-50%) scale(.96);}
+}
+@media(prefers-reduced-motion:reduce){.catalog-card .cover-mark,.work .cover-mark{transition:none;transform:translate(-50%,-50%)!important;}}

@@ -2,8 +2,8 @@
 
 @font-face {
   font-family: Thmanyah;
-  src: local('Thmanyah Sans'),local('Thmanyah Sans Regular');
-  font-weight: 100 900;
+  src: local('Thmanyah Sans'),local('thmanyah sans'),local('thmanyahsans-Regular'),local('Thmanyah Sans Regular');
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -59,7 +59,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Thmanyah,'Segoe UI',Tahoma,Arial,sans-serif;
+  font-family: Thmanyah,'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -1334,3 +1334,8 @@ html[dir=ltr] .header {
   --logo-filter: invert(1);
   --logo-filter: brightness(0) invert(1);
 }
+
+/* Keep Arabic text on a real Arabic sans fallback, including iOS. */
+html[lang=ar] body {font-family: Thmanyah, "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;}
+html[lang=ar] :is(h1,h2,h3,p,button,input,select,textarea) {font-family: inherit;}
+html[lang=ar] :is(h1,h2,h3) {letter-spacing:normal;}
