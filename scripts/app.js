@@ -20,7 +20,7 @@ function write(k, v) {
 let lang = read('razhran-lang') === 'en' ? 'en' : 'ar', theme = read('razhran-theme') || read('razhran-mobile-theme');
 if (!['light', 'dark'].includes(theme))
     theme = null;
-const bios = { ar: { personal: ['هلا، أنا رائد', 'أحب التصميم والتقنية، وأستمتع بتحويل الأفكار الصغيرة إلى أشياء مفيدة. هنا تلقى شغلي، تجاربي، وطرق التواصل معي.'], professional: ['رائد الزهراني', 'مصمم جرافيك وخريج تقنية هندسة الصيانة الميكانيكية، مهتم بتطوير المنتجات الرقمية وحل المشكلات.'] }, en: { personal: ['Hi, I’m Raed', 'I love design and technology, and enjoy turning small ideas into useful things. Here you’ll find my work, experiments and ways to connect.'], professional: ['Raed AlZahrani', 'Graphic designer and Mechanical Maintenance Engineering Technology graduate, interested in digital products and problem-solving.'] } };
+const bios = {"ar": {"personal": ["هلا، أنا رائد", "مصمم جرافيك وڤايب كودر هاوٍ، أستمتع بتحويل أفكاري من الصفر إلى واقع متقن، ومن هنا تقدر تتابعني 🙏🏼"], "professional": ["رائد الزهراني", "خريج تقنية هندسة الصيانة الميكانيكية من كلية الجبيل الصناعية، مهتم بالمجالين الصناعي والتقني، وشغوف بالتعلّم المستمر وتطوير مهاراتي وخبراتي العملية."]}, "en": {"personal": ["Hi, I’m Raed", "Graphic designer and hobbyist vibe coder. I enjoy turning ideas into polished creations from scratch. You can follow me here 🙏🏼"], "professional": ["Raed AlZahrani", "Mechanical Maintenance Engineering Technology graduate from Jubail Industrial College, interested in industry and technology, with a passion for continuous learning and developing practical skills."]}};
 const tr = (ar, en) => lang === 'en' ? en : ar;
 const activeMode = () => mode;
 function apply() {
@@ -62,6 +62,7 @@ function apply() {
     renderProjects();
     renderDesigns();
     renderCredentials();
+    archiveSync();
     updateTitle();
 }
 ;
@@ -164,7 +165,7 @@ $$('[data-share]').forEach(b => b.onclick = async () => {
     copy(url);
 });
 $('[data-save]').onclick = () => {
-    const text = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Raed AlZahrani', 'N:AlZahrani;Raed;;;', 'EMAIL;TYPE=INTERNET:iRazhran@gmail.com', ...(activeMode() === 'professional' ? ['TEL;TYPE=CELL:+966503502885'] : []), 'URL:https://razhran.cv/', 'END:VCARD'].join('\r\n') + '\r\n';
+    const text = ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Raed AlZahrani', 'N:AlZahrani;Raed;;;', 'EMAIL;TYPE=INTERNET:' + (activeMode() === 'personal' ? 'rudyzhrani@gmail.com' : 'iRazhran@gmail.com'), ...(activeMode() === 'professional' ? ['TEL;TYPE=CELL:+966503502885'] : []), 'URL:https://razhran.cv/', 'END:VCARD'].join('\r\n') + '\r\n';
     const url = URL.createObjectURL(new Blob([text], { type: 'text/vcard;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
@@ -174,7 +175,8 @@ $('[data-save]').onclick = () => {
 };
 function route() {
     const key = location.hash.slice(1);
-    const r = ['projects', 'designs', 'certificates', 'other'].includes(key) ? key : 'home';
+    const direct = new URLSearchParams(location.search).get('code');
+    const r = key === 'other' ? 'archive' : ['projects', 'designs', 'certificates', 'archive'].includes(key) ? key : !key && direct ? 'archive' : 'home';
     $$('main>section').forEach(e => e.hidden = e.id !== r);
     const el = document.getElementById(r);
     el.classList.remove('page-enter');
@@ -182,6 +184,7 @@ function route() {
     el.classList.add('page-enter');
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.documentElement.dataset.page = r;
+    archiveRoute(r, direct);
     updateTitle();
 }
 window.addEventListener('hashchange', route);
