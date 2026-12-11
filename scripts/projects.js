@@ -38,7 +38,7 @@ function projectCover(p, home = false) {
         mark.append(icon);
         icon.src = p.icon;
     }
-    if (!home)
+    if (!home && !p.icon && !p.cover)
         cover.append(make('span', 'cover-note', tr('غلاف تجريبي', 'Placeholder cover')));
     if (p.cover) {
         const img = make('img');
@@ -110,7 +110,7 @@ function renderProjects() {
     for (const p of projects.filter(p => p.homeOrder > 0).sort((a, b) => a.homeOrder - b.homeOrder)) {
         const a = projectLink(p, 'work');
         const tpl = document.getElementById('home-preview-' + p.id);
-        if (tpl && !p.cover) {
+        if (tpl && !p.cover && !p.icon) {
             const fragment = tpl.content.cloneNode(true);
             fragment.querySelectorAll('[data-ar][data-en]').forEach(e => e.textContent = e.dataset[lang]);
             a.append(fragment);
