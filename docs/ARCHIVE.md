@@ -1,0 +1,6 @@
+# Archive / V1.1 RC
+Edit `data/archive.js`. Codes 9000 and above are reserved for examples. `showAt` and `hideAt` accept ISO timestamps with offsets. `active:false` hides an entry. Direct links: `/?code=9001#archive`. Static content is discoverable in source; scheduling is a display rule, not access control.
+
+Types: file (`file`, `buttons`), article (`blocks` with `text`, `heading`, or `image` and `caption`), application (`icon`, `features`, `version`, `buttons`), links (`buttons`), gallery (`images`), page (`buttons`), video (`video`, `cover`), collection (`resources`), tool (`tool: 'color'`). Local file paths are relative to the website root. Text may be bilingual objects `{ar,en}`.
+
+Status is public and requested only in the personal archive. The updated control Worker supports `kind`, `platform`, `imageUrl` (direct i.postimg.cc image URL), `posterPreset`, `comment`, `startedAt`, `endedAt`. `action:finish` records completion; hiding removes the card. Existing general status payloads remain supported. Upgrade the existing D1 Worker separately without changing its database or secrets. No management key is used by the website. The included Overwatch artwork is an illustrative fallback, not an official poster.

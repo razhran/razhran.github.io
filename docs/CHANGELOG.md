@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1 RC
+- Distinct archive templates, direct code links and media status UI.
+- Updated bilingual profile descriptions, persona-specific contact links and vCard.
+- Added Discord copy action, Instagram, and WhatsApp.
+- Separate D1 Control upgrade supplied; not deployed.
+
 ## 1.0.0
 - Added Flowchart / مخطط المنهج to the curriculum flowchart work.
 - Added a bilingual gallery closing note.
