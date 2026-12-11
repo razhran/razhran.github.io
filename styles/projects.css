@@ -316,3 +316,7 @@
     outline-offset: -3px;
   }
 }
+
+/* Original project marks, preserving existing cover motion. */
+.cover-mark.has-brand-icon { padding:0; overflow:hidden; }
+.cover-mark .project-brand-icon { position:static !important; width:100% !important; height:100% !important; object-fit:contain !important; display:block; border-radius:inherit; transform:none !important; }
