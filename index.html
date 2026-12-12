@@ -2,24 +2,111 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<script>try{const t=localStorage.getItem('razhran-theme')||localStorage.getItem('razhran-mobile-theme');if(['light','dark'].includes(t)){document.documentElement.dataset.theme=t;localStorage.setItem('razhran-theme',t)}}catch{}</script>
-<meta charset="utf-8"/>
-<meta content="RAZHRAN.CV" name="application-name"/>
-<meta content="1.1.4" name="version"/>
-<link href="https://razhran.cv/" rel="canonical"/>
-<link href="assets/brand/signature.png" rel="icon" type="image/png"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="light dark" name="color-scheme"/>
-<meta content="رائد الزهراني — مشاريعي وتصاميمي وطرق التواصل معي." name="description"><title>رائد الزهراني</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="styles/base.css?v=1.1.4" rel="stylesheet"/>
-<link href="styles/projects.css?v=1.1.4" rel="stylesheet"/>
-<link href="styles/gallery.css" rel="stylesheet"/>
-<link href="styles/credentials.css" rel="stylesheet"/>
-<link href="styles/calendar.css" rel="stylesheet"/>
-<link href="styles/archive.css" rel="stylesheet"/>
-<link href="styles/presence.css?v=1.1.2" rel="stylesheet"/>
-</meta></head>
+    <!-- Basic Configuration -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="application-name" content="RAZHRAN.CV">
+    <meta name="version" content="1.1.4">
+
+    <!-- Search Engine Verification -->
+    <meta name="google-site-verification" content="v9tQUkndX1PmMSLzFJw0JFMqULLaS2E1Qx1QPQRN65U">
+
+    <!-- Primary SEO -->
+    <title>رائد الزهراني | Raed AlZahrani</title>
+
+    <meta name="description" content="الموقع الشخصي لرائد الزهراني (Raed AlZahrani)، مصمم جرافيك ومطور مشاريع رقمية وخريج تقنية هندسة الصيانة الميكانيكية من كلية الجبيل الصناعية. استكشف مشاريعي وأعمالي التصميمية وشهاداتي.">
+    <meta name="author" content="Raed AlZahrani">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://razhran.cv/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="رائد الزهراني | Raed AlZahrani">
+    <meta property="og:description" content="مساحتي الشخصية، مشاريعي الرقمية وأعمالي التصميمية والمهنية.">
+    <meta property="og:url" content="https://razhran.cv/">
+    <meta property="og:site_name" content="RAZHRAN.CV">
+    <meta property="og:locale" content="ar_SA">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="@Razhran">
+    <meta name="twitter:title" content="Raed AlZahrani | رائد الزهراني">
+    <meta name="twitter:description" content="Graphic Designer, Vibe Coder & Mechanical Maintenance Engineering Technology Graduate.">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://razhran.cv/#person",
+        "name": "Raed AlZahrani",
+        "alternateName": [
+            "رائد الزهراني",
+            "Raed Jamaan AlZahrani",
+            "Raed Al Zahrani",
+            "RAZHRAN"
+        ],
+        "url": "https://razhran.cv/",
+        "jobTitle": "Graphic Designer",
+        "nationality": {
+            "@type": "Country",
+            "name": "Saudi Arabia"
+        },
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Jubail Industrial College"
+        },
+        "knowsAbout": [
+            "Graphic Design",
+            "Web Development",
+            "Mechanical Maintenance",
+            "Vibe Coding"
+        ],
+        "sameAs": [
+            "https://github.com/razhran",
+            "https://x.com/razhran",
+            "https://www.instagram.com/46o.6/",
+            "https://www.youtube.com/@8epb",
+            "https://www.tiktok.com/@8epb"
+        ]
+    }
+    </script>
+
+    <!-- Website Icon -->
+    <link rel="icon" type="image/png" href="assets/brand/signature.png">
+
+    <!-- Theme Initialization -->
+    <script>
+        try {
+            const theme =
+                localStorage.getItem('razhran-theme') ||
+                localStorage.getItem('razhran-mobile-theme');
+
+            if (['light', 'dark'].includes(theme)) {
+                document.documentElement.dataset.theme = theme;
+                localStorage.setItem('razhran-theme', theme);
+            }
+        } catch {}
+    </script>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/base.css?v=1.1.4">
+    <link rel="stylesheet" href="styles/projects.css?v=1.1.4">
+    <link rel="stylesheet" href="styles/gallery.css">
+    <link rel="stylesheet" href="styles/credentials.css">
+    <link rel="stylesheet" href="styles/calendar.css">
+    <link rel="stylesheet" href="styles/archive.css">
+    <link rel="stylesheet" href="styles/presence.css?v=1.1.2">
+</head>
 <body>
 <div class="shell">
 <header class="header"><a aria-label="الرئيسية" class="logo" data-aria-label-ar="الرئيسية" data-aria-label-en="Home" href="#home"><img alt="شعار رائد" data-alt-ar="شعار رائد" data-alt-en="Raed’s logo" src="assets/brand/signature.png"/></a>
