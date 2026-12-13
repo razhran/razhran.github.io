@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/brand/signature.png" alt="Raed AlZahrani signature" width="150" />
+  <img src="assets/brand/signature-dark.png" alt="Raed AlZahrani signature" width="150" />
   <h1>RAZHRAN.CV</h1>
   <p><strong>Personal identity. Creative work. Professional journey.</strong></p>
   <p>A bilingual personal website and digital portfolio by Raed AlZahrani.</p>
