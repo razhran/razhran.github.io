@@ -1339,3 +1339,9 @@ html[dir=ltr] .header {
 html[lang=ar] body {font-family: Thmanyah, "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;}
 html[lang=ar] :is(h1,h2,h3,p,button,input,select,textarea) {font-family: inherit;}
 html[lang=ar] :is(h1,h2,h3) {letter-spacing:normal;}
+
+/* V1.1.5 — official theme-specific signature */
+.logo img {filter:drop-shadow(0 0 9px rgba(132,75,214,.28)); content:url("../assets/brand/signature.png");}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{content:url("../assets/brand/signature-dark.png");filter:none;}}
+:root[data-theme=dark] .logo img{content:url("../assets/brand/signature-dark.png");filter:none;}
+:root[data-theme=light] .logo img{content:url("../assets/brand/signature.png");filter:drop-shadow(0 0 9px rgba(132,75,214,.28));}
