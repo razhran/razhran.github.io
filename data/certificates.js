@@ -254,6 +254,26 @@ window.CREDENTIALS = {
   "certificates": [
     {
       "title": {
+        "ar": "أساسيات العمليات: الصيانة الإنتاجية الشاملة (TPM)",
+        "en": "Operations Foundations: Total Productive Maintenance (TPM)"
+      },
+      "issuer": {
+        "ar": "LinkedIn Learning",
+        "en": "LinkedIn Learning"
+      },
+      "date": {
+        "ar": "7 أكتوبر 2026",
+        "en": "7 October 2026"
+      },
+      "description": {
+        "ar": "إتمام دورة تدريبية لمدة 55 دقيقة، تغطي التصنيع الرشيق (Lean Manufacturing) و5S والعمليات الرشيقة.",
+        "en": "Completed a 55-minute course covering Lean Manufacturing, 5S and Lean Operations."
+      },
+      "style": "linkedin",
+      "personal": false
+    },
+    {
+      "title": {
         "ar": "دبلوم تقنية هندسة الصيانة الميكانيكية",
         "en": "Diploma in Mechanical Maintenance Engineering Technology"
       },

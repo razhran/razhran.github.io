@@ -878,5 +878,95 @@ window.DESIGNS = [
         "transparent": true
       }
     ]
+  },
+  {
+    "id": "raed-identity",
+    "title": {
+      "ar": "هويتي البصرية",
+      "en": "My visual identity"
+    },
+    "description": {
+      "ar": "التصميم الاولي والمعتمد لهويتي الرسمية.",
+      "en": "The initial and approved design of my official visual identity."
+    },
+    "categories": {
+      "ar": [
+        "هوية بصرية",
+        "شعار"
+      ],
+      "en": [
+        "Visual identity",
+        "Logo"
+      ]
+    },
+    "year": 2026,
+    "images": [
+      {
+        "thumb": "assets/designs/thumbnails/raed-identity.webp",
+        "src": "assets/designs/originals/raed-identity.webp",
+        "width": 1526,
+        "height": 2048
+      }
+    ]
+  },
+  {
+    "id": "portal-logo-evolution",
+    "title": {
+      "ar": "تطوير شعار مدخل",
+      "en": "Portal logo development"
+    },
+    "description": {
+      "ar": "مقارنة بين النسخ الاولية لشعار مبادرة مدخل الطلابية.",
+      "en": "A comparison of early logo versions for the Portal student initiative."
+    },
+    "categories": {
+      "ar": [
+        "هوية بصرية",
+        "منصة طلابية"
+      ],
+      "en": [
+        "Visual identity",
+        "Student platform"
+      ]
+    },
+    "year": 2025,
+    "images": [
+      {
+        "thumb": "assets/designs/thumbnails/portal-logo-evolution.webp",
+        "src": "assets/designs/originals/portal-logo-evolution.webp",
+        "width": 1638,
+        "height": 2048
+      }
+    ]
+  },
+  {
+    "id": "academic-notebook-2025",
+    "title": {
+      "ar": "المذكرة الدراسية 2025",
+      "en": "Academic notebook 2025"
+    },
+    "description": {
+      "ar": "عرض بصري لمجموعة صفحات المذكرة الدراسية بأسلوب نظيف وهادئ، يبرز تجربة الاستخدام والعناصر الطباعية والتنسيق العام للتصميم.",
+      "en": "A visual presentation of academic notebook pages, highlighting usability, typography and layout."
+    },
+    "categories": {
+      "ar": [
+        "تصميم طباعي",
+        "منتج رقمي"
+      ],
+      "en": [
+        "Print design",
+        "Digital product"
+      ]
+    },
+    "year": 2025,
+    "images": [
+      {
+        "thumb": "assets/designs/thumbnails/academic-notebook-2025.webp",
+        "src": "assets/designs/originals/academic-notebook-2025.webp",
+        "width": 2048,
+        "height": 1365
+      }
+    ]
   }
 ];
