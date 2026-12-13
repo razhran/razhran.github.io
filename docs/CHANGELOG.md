@@ -1,4 +1,17 @@
+# V1.1.5
+- Three approved design entries.
+- Professional-only LinkedIn Learning TPM credential (illustrated cover, no original certificate).
+- Restored desktop homepage project mockups, preserving catalog icons.
+- Official theme-specific signatures, light-theme glow.
+
 # Changelog
+
+## V1.1.4 — Typography and project cover alignment
+- Corrected local font matching and added IBM Plex Sans Arabic web fallback. Original Thmanyah files are not redistributed.
+- Explicitly centered project marks on all breakpoints; unified mobile sizes and removed placeholder labels for real icons.
+- Home project cards use the same original icons as the catalogue.
+- Versioned updated CSS and JS to avoid stale browser assets.
+
 
 ## 1.1 RC
 - Distinct archive templates, direct code links and media status UI.
@@ -15,3 +28,12 @@
 
 ## 0.9 RC2
 - 24 design works / 42 images, including three featured academic calendar sets.
+
+## V1.1.1
+Personal home presence with supplied covers, English labels and live indicator. API unchanged.
+
+## V1.1.2 — Presence layout
+- Full-width home activity card, flush left cover, and Now label.
+
+## V1.1.3 — Social link
+- Replaced the personal Discord copy button with YouTube (@8epb) on mobile and desktop.
