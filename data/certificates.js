@@ -83,7 +83,11 @@ window.CREDENTIALS = {
         "ar": "اتباع إجراءات العزل والقفل ووضع البطاقات (LOTO) وتصاريح العمل (PTW)، وتقديم حديث توعوي للسلامة حول منع الانزلاق والتعثر والسقوط.",
         "en": "Followed LOTO and Permit-to-Work procedures and delivered an EHSS toolbox talk on slip, trip and fall prevention."
       }
-    ]
+    ],
+    "description": {
+      "ar": "15 أسبوعًا · 40 ساعة أسبوعيًا · 600 ساعة تدريبية إجمالًا · دون غياب (حضور 100%).",
+      "en": "15 weeks · 40 hours per week · 600 total training hours · Zero absences (100% attendance)."
+    }
   },
   "skills": [
     {
@@ -252,6 +256,26 @@ window.CREDENTIALS = {
     }
   ],
   "certificates": [
+    {
+      "title": {
+        "ar": "مقدمة في محطات توليد الطاقة",
+        "en": "Introduction to Power Plant"
+      },
+      "issuer": {
+        "ar": "أكاديمية المياه · دروب · صندوق تنمية الموارد البشرية",
+        "en": "Water Academy · Doroob · HRDF"
+      },
+      "date": {
+        "ar": "14 ديسمبر 2026",
+        "en": "14 December 2026"
+      },
+      "description": {
+        "ar": "إتمام دورة إلكترونية بواقع ساعتين تدريبيتين.",
+        "en": "Completed a 2-hour online training course."
+      },
+      "style": "doroob",
+      "personal": false
+    },
     {
       "title": {
         "ar": "أساسيات العمليات: الصيانة الإنتاجية الشاملة (TPM)",
