@@ -174,5 +174,32 @@ window.PROJECTS = [
     "url": "https://github.com/razhran/ANDUS-GAME",
     "featured": false,
     "homeOrder": 0
-  }
+  },
+  {
+  "id": "presence",
+  "group": "hardware",
+  "title": {
+    "ar": "RAZHRAN Presence",
+    "en": "RAZHRAN Presence"
+  },
+  "description": {
+    "ar": "مشروع تدريبي شخصي لفهم آلية عمل واجهات API والتعامل معها عمليًا، من خلال ربط شاشة لمس بمتحكم ESP32 بخادم سحابي ولوحة تحكم وموقعي الشخصي. يتيح الجهاز تغيير الحالات ومزامنتها وعرض معلومات الاستماع الحالية من Spotify. ركّزت التجربة على الاعتياد على رفع البرامج إلى المتحكم باستخدام PlatformIO، وقراءة سجلات Serial، واكتشاف أخطاء الاتصال والذاكرة وإصلاحها، وتحسين استجابة الواجهة ضمن موارد الجهاز المحدودة.",
+    "en": "A personal hands-on learning project to understand APIs by connecting an ESP32 touchscreen to a cloud backend, a web dashboard and my personal website. The device synchronizes and changes activity states and displays current Spotify listening information. The project focuses on flashing firmware with PlatformIO, reading serial logs, diagnosing connection and memory issues, and improving interface responsiveness within embedded hardware constraints."
+  },
+  "categories": {
+    "ar": [
+      "ESP32",
+      "واجهات API",
+      "أنظمة مدمجة"
+    ],
+    "en": [
+      "ESP32",
+      "APIs",
+      "Embedded systems"
+    ]
+  },
+  "year": 2026,
+  "featured": false,
+  "homeOrder": 0
+}
 ];
