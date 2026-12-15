@@ -337,3 +337,28 @@
  .catalog-card:active .cover-mark,.work:active .cover-mark {transform:translate(-50%,-50%) scale(.96);}
 }
 @media(prefers-reduced-motion:reduce){.catalog-card .cover-mark,.work .cover-mark{transition:none;transform:translate(-50%,-50%)!important;}}
+
+/* Hardware learning project */
+.hardware-section{margin-top:46px;}
+.catalog-card.hardware-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:280px;cursor:default;}
+.hardware-card:hover,.hardware-card:active{transform:none;box-shadow:none;border-color:var(--line);}
+.hardware-card .catalog-body{justify-content:center;padding:26px;gap:13px;}
+.hardware-card .catalog-body h3{font-size:26px;}
+.hardware-cover{position:relative;display:grid;align-content:center;min-width:0;min-height:250px;background:radial-gradient(ellipse at 50% 40%,#443564,#191528 72%);overflow:hidden;direction:ltr;padding:12px;}
+.hardware-scene{position:relative;width:100%;aspect-ratio: 400/270;max-width:480px;margin:auto;transition:transform .35s ease;}
+.hardware-cover:hover .hardware-scene{transform:translateY(-3px);}
+.hardware-art{display:block;width:100%;height:100%;}
+.hardware-display{position:absolute;left:18%;top:27%;width:64%;height:43%;display:flex;flex-direction:column;gap:5%;padding:3%;color:#f6efff;background:#171326;border-radius:2px;overflow:hidden;font-family:system-ui,sans-serif;font-size:clamp(8px,1vw,12px);box-sizing:border-box;}
+.hardware-display-head{display:flex;justify-content:space-between;align-items:center;font-size:.78em;border-bottom:1px solid #ffffff20;padding-bottom:4%;}
+.hardware-online{color:#81e3b0;white-space:nowrap;}
+.hardware-screen-content{display:flex;gap:6%;align-items:center;flex:1;min-height:0;}
+.hardware-demo-icon{display:grid;place-items:center;aspect-ratio:1;width:27%;background:#5a2b88;border-radius:8%;font-size:2em;flex:none;}
+.hardware-demo-info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.hardware-demo-info small{font-size:.68em;color:#ae80cb;}.hardware-demo-info strong{font-size:1.12em;}.hardware-demo-info>span{font-size:.78em;color:#c1b9d3;}
+.hardware-demo-progress{height:3px;width:100%;background:linear-gradient(to right,#1ed760 42%,#403659 42%);border-radius:4px;}
+.hardware-demo-button{font:inherit;color:white;background:#5a2b88;border:1px solid #ae80cb55;border-radius:4px;padding:3% 5%;cursor:pointer;line-height:1.1;align-self:stretch;}
+.hardware-demo-button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.hardware-caption{font-size:10px;text-align:center;color:#d1c5e5;line-height:1.5;}
+.hardware-tools{font-size:11px;color:var(--muted);direction:ltr;text-align:start;}
+@media(max-width:767px){.catalog-card.hardware-card{grid-template-columns:1fr;}.hardware-cover{min-height:0;}.hardware-card .catalog-body{padding:20px;}.hardware-display{font-size:clamp(9px,2.8vw,12px);}}
+@media(prefers-reduced-motion:reduce){.hardware-scene{transition:none;}.hardware-cover:hover .hardware-scene{transform:none;}}
