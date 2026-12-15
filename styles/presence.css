@@ -15,3 +15,19 @@
 @keyframes presence-pulse{0%,100%{box-shadow:0 0 0 0 transparent;opacity:1}35%{box-shadow:0 0 0 5px rgba(36,194,106,.15);opacity:.75}65%{box-shadow:0 0 0 8px transparent;opacity:1}}
 @media(max-width:767px){.presence-card{margin-top:12px;margin-bottom:22px;min-height:126px}.presence-card .status-art{flex-basis:90px;width:90px;min-height:126px}.presence-card .status-art[data-shape=square]{flex-basis:126px;width:126px;min-height:126px}.presence-card .status-details{padding:12px 14px}.presence-card .status-details strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.presence-clock i{animation:none}}
+
+/* Spotify live state: original square artwork, attribution and a live local progress bar. */
+.presence-card[data-source=spotify]{min-height:150px;align-items:center}
+.presence-card[data-source=spotify] .status-art{display:block;flex:0 0 124px;width:124px;height:124px;min-height:124px;align-self:center;margin:11px;border:0;border-radius:8px;background:transparent;overflow:hidden}
+.presence-card[data-source=spotify] .status-art img{object-fit:contain;border-radius:8px}
+.presence-card[data-source=spotify] .status-art[aria-disabled=true]{cursor:default}
+.status-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.spotify-brand{display:inline-flex;align-items:center;gap:5px;flex:none;color:#1ed760;font-size:10px;font-weight:750;letter-spacing:.04em;text-decoration:none}
+.spotify-brand svg{display:block;width:16px;height:16px;fill:currentColor}
+.spotify-brand:hover{color:#1ed760;text-decoration:underline}
+.spotify-progress{display:grid;width:100%;gap:5px;margin-top:7px}
+.spotify-progress-track{height:4px;width:100%;overflow:hidden;border-radius:999px;background:var(--line)}
+.spotify-progress-track span{display:block;width:0;height:100%;border-radius:999px;background:#1ed760;transition:width .25s linear}
+.spotify-progress-times{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.presence-card[data-source=spotify] .presence-clock{display:none}
+@media(max-width:767px){.presence-card[data-source=spotify]{min-height:126px}.presence-card[data-source=spotify] .status-art{flex:0 0 94px;width:94px;height:94px;min-height:94px;margin:9px}.presence-card[data-source=spotify] .status-details{padding:10px 12px}.presence-card[data-source=spotify] .status-details strong{font-size:16px}.spotify-brand{font-size:9px}}
