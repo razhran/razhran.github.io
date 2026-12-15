@@ -14,9 +14,9 @@ const archiveStatusPresets={
   'vscode':'assets/archive/presets/vscode.webp'
 };
 function archiveRender(){
- const result=$('#archive-result'),msg=$('#archive-message');result.replaceChildren();result.hidden=true;msg.textContent='';if(!archiveCode)return;
+ const result=$('#archive-result'),msg=$('#archive-message');result.replaceChildren();result.hidden=true;$('#archive-guide').hidden=false;msg.textContent='';if(!archiveCode)return;
  const x=ARCHIVE_CONTENT.find(x=>x.code===archiveCode&&archiveAvailable(x));if(!x){msg.textContent=tr('ما لقينا محتوى بهذا الرمز.','No content found for this code.');return;}
- result.hidden=false;result.dataset.type=x.type;
+ result.hidden=false;$('#archive-guide').hidden=true;result.dataset.type=x.type;
  const header=archiveNode('div','','archive-entry-head');header.append(archiveNode('small',tr('الرمز','Code')+' '+x.code+(Number(x.code)>=9000?' · '+tr('تجريبي','Demo'):''),'archive-kicker'));
  const intro=archiveNode('div','','archive-intro');if(x.icon)intro.append(archiveImage(x.icon,archiveText(x.title)));const details=archiveNode('div');details.append(archiveNode('h2',archiveText(x.title)),archiveNode('p',archiveText(x.description)));if(x.category)details.append(archiveNode('small',archiveText(x.category)+' · '+(x.version||''),'archive-kicker'));intro.append(details);header.append(intro);result.append(header);
  if(x.file){const f=archiveNode('div','','archive-file');f.append(archiveNode('span',x.file.format,'file-format'),archiveNode('strong',x.file.name));result.append(f);}
@@ -32,22 +32,34 @@ function archiveRender(){
 function archiveEligible(){return activeMode()==='personal'&&document.documentElement.dataset.page==='home'&&!document.hidden;}
 
 const presenceText=v=>typeof v==='string'?v:(v?.en||v?.ar||'');
+function archiveTrackTime(ms){const sec=Math.floor(Math.max(0,Number(ms)||0)/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
 function archiveStatusRender(){
  clearTimeout(archiveExpiry);const box=$('#archive-status'),state=archiveState,poster=$('#status-poster'),art=poster.parentElement;
- const expires=state?.expiresAt?Date.parse(state.expiresAt):Infinity;
- box.hidden=!(archiveEligible()&&state?.visible===true&&expires>Date.now());if(box.hidden)return;
+ const spotify=state?.source==='spotify',expires=state?.expiresAt?Date.parse(state.expiresAt):Infinity;
+ box.hidden=!(archiveEligible()&&state?.visible===true&&expires>Date.now()&&(!spotify||state.isPlaying===true));if(box.hidden)return;
  const ended=Date.parse(state.endedAt),started=Date.parse(state.startedAt||state.updatedAt),isEnded=Number.isFinite(ended);
- const presets={overwatch:'PLAYING NOW',roblox:'PLAYING NOW','him-songs':'LISTENING TO','adobe-design':'DESIGNING IN',vscode:'WORKING IN'},kinds={song:'LISTENING TO',game:'PLAYING NOW',movie:'WATCHING',series:'WATCHING',general:'CURRENT ACTIVITY'};
- box.dataset.ended=String(isEnded);$('#status-kind').textContent=isEnded?'LAST ACTIVITY':(Object.hasOwn(presets,state.posterPreset)?presets[state.posterPreset]:Object.hasOwn(kinds,state.kind)?kinds[state.kind]:'CURRENT ACTIVITY');
+ const presets={overwatch:'PLAYING NOW',roblox:'PLAYING NOW','him-songs':'LISTENING TO','adobe-design':'DESIGNING IN',vscode:'WORKING IN'},kinds={song:'LISTENING TO',game:'PLAYING',movie:'WATCHING',series:'WATCHING',general:'CURRENT ACTIVITY'};
+ box.dataset.ended=String(isEnded);box.dataset.source=spotify?'spotify':'custom';
+ $('#status-kind').textContent=spotify?'LISTENING NOW':isEnded?'LAST ACTIVITY':(Object.hasOwn(presets,state.posterPreset)?presets[state.posterPreset]:Object.hasOwn(kinds,state.kind)?kinds[state.kind]:'CURRENT ACTIVITY');
  $('#status-text').textContent=presenceText(state.title)||presenceText(state);
- for(const [id,value] of [['status-platform',presenceText(state.platform)],['status-comment',presenceText(state.comment)]]){const el=$('#'+id);el.textContent=value;el.hidden=!value;}
- const src=/^https:\/\/i\.postimg\.cc\//i.test(state.imageUrl||'')?state.imageUrl:(Object.hasOwn(archiveStatusPresets,state.posterPreset)?archiveStatusPresets[state.posterPreset]:'');
- if(poster.dataset.source!==src){poster.dataset.source=src;art.hidden=!src;poster.hidden=!src;art.dataset.shape=['adobe-design','vscode'].includes(state.posterPreset)&&!state.imageUrl?'square':'portrait';poster.onload=()=>{art.dataset.shape=poster.naturalWidth/poster.naturalHeight>=.88?'square':'portrait';art.hidden=false;};poster.onerror=()=>{art.hidden=true;};if(src)poster.src=src;else poster.removeAttribute('src');}
+ $('#status-platform').textContent=spotify?presenceText(state.artist):presenceText(state.platform);
+ $('#status-comment').textContent=spotify?presenceText(state.album):presenceText(state.comment);
+ for(const id of ['status-platform','status-comment'])$('#'+id).hidden=!$('#'+id).textContent;
+ const spotifyImage=spotify&&/^https:\/\/i\.scdn\.co\/image\/[A-Za-z0-9]+$/i.test(state.imageUrl||'')?state.imageUrl:'';
+ const src=spotifyImage||(/^https:\/\/i\.postimg\.cc\//i.test(state.imageUrl||'')?state.imageUrl:(Object.hasOwn(archiveStatusPresets,state.posterPreset)?archiveStatusPresets[state.posterPreset]:''));
+ if(poster.dataset.source!==src){poster.dataset.source=src;poster.hidden=!src;art.hidden=!src;poster.onload=()=>{art.hidden=false;};poster.onerror=()=>{art.hidden=true;};if(src)poster.src=src;else poster.removeAttribute('src');}
+ else{art.hidden=!src;poster.hidden=!src;}
+ art.dataset.shape=spotify?'square':(['adobe-design','vscode'].includes(state.posterPreset)&&!state.imageUrl?'square':'portrait');
+ const trackUrl=spotify&&/^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]+$/.test(state.url||'')?state.url:'';
+ if(trackUrl){art.href=trackUrl;art.target='_blank';art.rel='noopener noreferrer';art.removeAttribute('aria-disabled');art.tabIndex=0;}else{art.removeAttribute('href');art.removeAttribute('target');art.removeAttribute('rel');art.setAttribute('aria-disabled','true');art.tabIndex=-1;}
+ const brand=$('#status-spotify-brand');brand.hidden=!trackUrl;if(trackUrl)brand.href=trackUrl;else brand.removeAttribute('href');
+ const progress=$('#status-progress');progress.hidden=!(spotify&&state.isPlaying===true&&Number(state.durationMs)>0);
+ if(!progress.hidden){const duration=Math.max(0,Number(state.durationMs)||0),base=Math.max(0,Number(state.progressMs)||0),observed=Number(state.observedAt)||Date.now(),elapsed=Math.min(duration,base+Math.max(0,Date.now()-observed));$('#status-progress-fill').style.width=(duration?Math.min(100,elapsed/duration*100):0)+'%';$('#status-progress-current').textContent=archiveTrackTime(elapsed);$('#status-progress-duration').textContent=archiveTrackTime(duration);}
+ const clock=$('.presence-clock');clock.hidden=spotify;
  const secs=Math.max(0,Math.floor((Date.now()-(isEnded?ended:started))/1000));$('#status-live').hidden=isEnded;
  $('#status-time').textContent=!Number.isFinite(secs)?'':isEnded?(secs<60?'Just now':secs<3600?Math.floor(secs/60)+'m ago':secs<86400?Math.floor(secs/3600)+'h ago':Math.floor(secs/86400)+'d ago'):[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60].map(n=>String(n).padStart(2,'0')).join(':');
  archiveExpiry=setTimeout(archiveStatusRender,1000);
 }
-
 async function archiveRefresh(){if(!archiveEligible()||archivePending)return;archivePending=true;const generation=archiveGeneration;try{const r=await fetch(ARCHIVE_ENDPOINT,{credentials:'omit',cache:'no-store',redirect:'error',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(8000):undefined});const state=r.ok?await r.json():null;if(generation===archiveGeneration&&archiveEligible())archiveState=state;}catch{if(generation===archiveGeneration)archiveState=null;}finally{archivePending=false;archiveStatusRender();if(generation!==archiveGeneration&&archiveEligible())archiveRefresh();}}
 function archiveSync(){archiveRender();if(!archiveEligible()){archiveGeneration++;archiveState=null;}archiveStatusRender();archiveRefresh();}
 function archiveRoute(page,direct){if(page==='archive'&&direct){archiveCode=archiveNormalize(direct);$('#archive-code').value=archiveCode;}archiveSync();}
