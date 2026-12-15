@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="assets/brand/signature-dark.png" alt="Raed AlZahrani signature" width="150" />
+  <img src="assets/brand/signature.png" alt="Raed AlZahrani signature" width="150" />
   <h1>RAZHRAN.CV</h1>
   <p><strong>Personal identity. Creative work. Professional journey.</strong></p>
   <p>A bilingual personal website and digital portfolio by Raed AlZahrani.</p>
   <a href="https://razhran.cv"><img alt="Live website" src="https://img.shields.io/badge/Website-razhran.cv-18181b?style=flat-square"></a>
-  <img alt="Version 1.1.1" src="https://img.shields.io/badge/Version-1.1.1-18181b?style=flat-square">
+  <img alt="Version 1.2.0-beta.5" src="https://img.shields.io/badge/Version-1.2.0--beta.5-18181b?style=flat-square">
   <img alt="GitHub Pages" src="https://img.shields.io/badge/Hosting-GitHub%20Pages-18181b?style=flat-square&logo=github">
   <img alt="Vanilla JavaScript" src="https://img.shields.io/badge/Vanilla-JavaScript-18181b?style=flat-square&logo=javascript">
   <br><br>
@@ -199,8 +199,24 @@ Public availability of this repository does not grant permission to reuse person
 
 ### V1.1.3
 
-Personal profiles now link to [YouTube (@8epb)](https://www.youtube.com/@8epb) instead of Discord. The presence card remains unchanged from V1.1.2.
+Personal profiles now link to [YouTube (@8epb)](https://www.youtube.com/@8epb) instead of Discord. The presence card supports a Spotify live state (track, artist, album art, progress, and a Spotify track link) while preserving the existing Custom status card.
 
 
 ### V1.1.4
 Responsive project cover alignment and Arabic typography fallback. Thmanyah Sans is used when installed locally; IBM Plex Sans Arabic is the web fallback. No Thmanyah font files are distributed.
+
+## Beta 2
+Continuous page gradient; subtle original star backdrop; full brand mark on folders; revised SVG icons.
+
+### Experimental 1.2.0-beta.3
+
+New branded folder artwork and a continuous background featuring the original star. This is a local preview, not a production release. See `docs/IDENTITY-BETA.md`.
+
+### Experimental 1.2.0-beta.4
+
+Refined folder stamp alignment and contrast, quieter dark-mode star, updated signature artwork, and corrected WhatsApp SVG on desktop and mobile.
+
+
+### Experimental 1.2.0-beta.5
+
+Quieter star on the home and inner pages, redesigned desktop homepage project compositions, and a unified archive search with a short bilingual guide. Catalog artwork, archive codes and API are unchanged.
