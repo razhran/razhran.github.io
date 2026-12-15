@@ -82,7 +82,8 @@ function projectCard(p, featured) {
 function renderProjects() {
     const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [], catalog = $('#project-catalog');
     catalog.replaceChildren();
-    const featured = projects.filter(p => p.featured), rest = projects.filter(p => !p.featured);
+    const hardware = projects.filter(p => p.group === "hardware");
+    const featured = projects.filter(p => p.featured && p.group !== "hardware"), rest = projects.filter(p => !p.featured && p.group !== "hardware");
     if (featured.length) {
         const row = make('div', 'catalog-featured');
         for (const p of featured)
@@ -103,6 +104,12 @@ function renderProjects() {
         }
         catalog.append(grid);
     }
+    if (hardware.length) {
+        const section = make("section", "hardware-section");
+        section.append(make("h2", "catalog-label", tr("مشاريع الهاردوير", "Hardware projects")));
+        hardware.forEach(p => section.append(hardwareCard(p)));
+        catalog.append(section);
+    }
     if (!projects.length)
         catalog.append(make('p', 'catalog-empty', tr('لا توجد مشاريع للعرض حالياً.', 'No projects to display yet.')));
     const home = $('.featured-grid');
@@ -120,4 +127,31 @@ function renderProjects() {
         a.append(make('h3', '', localized(p.title)), make('p', '', localized(p.description)));
         home.append(a);
     }
+}
+
+function hardwareCard(p) {
+    const card = make('article', 'catalog-card hardware-card');
+    const cover = make('div', 'hardware-cover');
+    const scene = make('div', 'hardware-scene');
+    const art = make('img', 'hardware-art');
+    art.src = 'assets/projects/presence-board.svg';
+    art.alt = tr('رسم توضيحي لشاشة ESP32 متصلة بالخادم', 'Illustration of an ESP32 display connected to a cloud API');
+    scene.append(art);
+    const live = make('div', 'hardware-display');
+    const header = make('div', 'hardware-display-head');
+    header.append(make('span', '', 'RAZHRAN'), make('span', 'hardware-online', '● Cloud online'));
+    const screen = make('div', 'hardware-screen-content');
+    const demo = make('button', 'hardware-demo-button', tr('غيّر الحالة', 'Change mode'));
+    demo.type = 'button';
+    const modes = [{label:'WORKING', title:'Working', detail:'Personal activity', symbol:'↗'}, {label:'SPOTIFY',title:'Now playing',detail:'Live track metadata',symbol:'♫'}, {label:'CUSTOM',title:'Living',detail:'Personal activity',symbol:'✦'}];
+    let active = 0;
+    function updateDemo(){const m=modes[active];const icon=make('span','hardware-demo-icon',m.symbol);const info=make('div','hardware-demo-info');info.append(make('small','',m.label),make('strong','',m.title),make('span','',m.detail));if(active===1)info.append(make('span','hardware-demo-progress'));screen.replaceChildren(icon,info);}
+    demo.addEventListener('click',()=>{active=(active+1)%modes.length;updateDemo();});
+    screen.setAttribute('aria-live','polite');updateDemo();live.append(header,screen,demo);scene.append(live);cover.append(scene,make('span','hardware-caption',tr('محاكاة تفاعلية • ليست اتصالاً فعلياً','Interactive demo · not connected')));
+    const body=make('div','catalog-body'),meta=make('div','catalog-meta');
+    for(const cat of p.categories[lang] || [])meta.append(make('span','catalog-tag',cat));
+    const year=make('time','',p.year);year.dateTime=String(p.year);meta.append(year);
+    body.append(meta,make('h3','',localized(p.title)),make('p','',localized(p.description)));
+    body.append(make('span','hardware-tools','PlatformIO · C++ · Cloudflare Workers · REST API'));
+    card.append(cover,body);return card;
 }
