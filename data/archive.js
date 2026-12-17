@@ -9,7 +9,7 @@ const ARCHIVE_CONTENT = [
  {code:'9006',type:'page',title:{ar:'تجربة مستقلة',en:'A separate experience'},description:{ar:'صفحة صغيرة مستقلة عن واجهة الأرشيف.',en:'A small experience outside the archive layout.'},buttons:[{ar:'فتح التجربة',en:'Open experience',url:'assets/archive/sample-page.html'}]},
  {code:'9007',type:'video',title:{ar:'تجربة حركية',en:'Motion study'},description:{ar:'مقطع قصير تجريبي لانتقال لوني.',en:'A short experimental color transition.'},video:'assets/archive/motion-demo.mp4',cover:'assets/archive/motion-poster.webp'},
  {code:'9008',type:'collection',title:{ar:'حزمة البداية',en:'Starter kit'},description:{ar:'ملفات وروابط لتجهيز فكرة تصميم جديدة.',en:'Files and links to prepare a new design idea.'},resources:[{title:{ar:'دفتر الأفكار',en:'Idea notebook'},meta:'TXT',url:'assets/archive/sample.txt',download:true},{title:{ar:'خطوط مجانية',en:'Free fonts'},meta:'WEB',url:'https://fonts.google.com/'},{title:{ar:'تجربة الصفحة',en:'Page demo'},meta:'HTML',url:'assets/archive/sample-page.html'}]},
- {code:'9009',type:'tool',title:{ar:'مختبر الألوان',en:'Color lab'},description:{ar:'اختر لونًا وعاين درجته وانسخ رمز HEX.',en:'Pick a color, preview it and copy its HEX value.'},tool:'color'}
+ {code:'9009',type:'tool',title:{ar:'مختبر الألوان',en:'Color lab'},description:{ar:'اختر لونًا وعاين درجته وانسخ رمز HEX.',en:'Pick a color, preview it and copy its HEX value.'},tool:'color'},
  
 {
   code: '8001',
