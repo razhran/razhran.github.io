@@ -10,4 +10,72 @@ const ARCHIVE_CONTENT = [
  {code:'9007',type:'video',title:{ar:'تجربة حركية',en:'Motion study'},description:{ar:'مقطع قصير تجريبي لانتقال لوني.',en:'A short experimental color transition.'},video:'assets/archive/motion-demo.mp4',cover:'assets/archive/motion-poster.webp'},
  {code:'9008',type:'collection',title:{ar:'حزمة البداية',en:'Starter kit'},description:{ar:'ملفات وروابط لتجهيز فكرة تصميم جديدة.',en:'Files and links to prepare a new design idea.'},resources:[{title:{ar:'دفتر الأفكار',en:'Idea notebook'},meta:'TXT',url:'assets/archive/sample.txt',download:true},{title:{ar:'خطوط مجانية',en:'Free fonts'},meta:'WEB',url:'https://fonts.google.com/'},{title:{ar:'تجربة الصفحة',en:'Page demo'},meta:'HTML',url:'assets/archive/sample-page.html'}]},
  {code:'9009',type:'tool',title:{ar:'مختبر الألوان',en:'Color lab'},description:{ar:'اختر لونًا وعاين درجته وانسخ رمز HEX.',en:'Pick a color, preview it and copy its HEX value.'},tool:'color'}
+ 
+{
+  code: '8001',
+  type: 'application',
+  title: {
+    ar: 'تَمّ — TAMM',
+    en: 'TAMM — Browser Extension'
+  },
+  description: {
+    ar: 'إضافة متصفح ذكية لتعبئة بياناتك الشخصية والتعليمية في النماذج محليًا، مع مراجعة البيانات قبل التعبئة.',
+    en: 'A smart browser extension for locally autofilling personal and educational form fields, with review before filling.'
+  },
+  version: '1.5',
+  category: {
+    ar: 'إضافة متصفح · Chrome وEdge',
+    en: 'Browser Extension · Chrome & Edge'
+  },
+  features: {
+    ar: [
+      'تدعم الإضافة Microsoft Edge وGoogle Chrome.',
+      'حمّل ملف ZIP من زر التحميل أدناه.',
+      'فك ضغط الملف واحتفظ بالمجلد في مكان ثابت على جهازك.',
+      'افتح صفحة الإضافات: edge://extensions أو chrome://extensions.',
+      'فعّل وضع المطوّر (Developer mode).',
+      'اضغط Load unpacked.',
+      'اختر مجلد TAMM المستخرج الذي يحتوي على manifest.json.',
+      'ثبّت الإضافة في شريط المتصفح، ثم افتحها وأدخل بياناتك.',
+      'ابدأ باستخدام الفحص والمراجعة قبل تعبئة النماذج.'
+    ],
+    en: [
+      'Supports Microsoft Edge and Google Chrome.',
+      'Download the ZIP file below.',
+      'Extract it and keep the folder in a permanent location.',
+      'Open edge://extensions or chrome://extensions.',
+      'Enable Developer mode.',
+      'Click Load unpacked.',
+      'Select the extracted TAMM folder containing manifest.json.',
+      'Pin the extension and enter your personal details.',
+      'Start scanning and reviewing fields before autofilling.'
+    ]
+  },
+  blocks: [
+    {
+      heading: {
+        ar: 'ملاحظة مهمة',
+        en: 'Important note'
+      },
+      text: {
+        ar: 'لا تختر ملف ZIP مباشرة من نافذة التثبيت. يجب فك الضغط أولاً واختيار المجلد الذي يحتوي على manifest.json.',
+        en: 'Do not select the ZIP file directly. Extract it first and select the folder containing manifest.json.'
+      }
+    }
+  ],
+  buttons: [
+    {
+      ar: 'تحميل TAMM (ZIP)',
+      en: 'Download TAMM (ZIP)',
+      url: 'data/files/TAMM.zip',
+      download: true
+    },
+    {
+      ar: 'صفحة المشروع على GitHub',
+      en: 'View project on GitHub',
+      url: 'https://github.com/razhran/TAMM'
+    }
+  ]
+},
+
 ];
