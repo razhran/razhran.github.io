@@ -15,11 +15,11 @@ const ARCHIVE_CONTENT = [
   code: '8001',
   type: 'application',
   title: {
-    ar: 'تَمّ — TAMM',
-    en: 'TAMM — Browser Extension'
+    ar: 'تَمّ | TAMM',
+    en: 'TAMM | Browser Extension'
   },
   description: {
-    ar: 'إضافة متصفح ذكية لتعبئة بياناتك الشخصية والتعليمية في النماذج محليًا، مع مراجعة البيانات قبل التعبئة.',
+    ar: 'إضافة متصفح ذكية لتعبئة بياناتك الشخصية والتعليمية في النماذج محليًا، الهدف منها تقليص الوقت المطلوب في تعبئة نماذج التوظيف.',
     en: 'A smart browser extension for locally autofilling personal and educational form fields, with review before filling.'
   },
   version: '1.5',
@@ -35,8 +35,9 @@ const ARCHIVE_CONTENT = [
       'افتح صفحة الإضافات: edge://extensions أو chrome://extensions.',
       'فعّل وضع المطوّر (Developer mode).',
       'اضغط Load unpacked.',
-      'اختر مجلد TAMM المستخرج الذي يحتوي على manifest.json.',
+      'اختر مجلد TAMM',
       'ثبّت الإضافة في شريط المتصفح، ثم افتحها وأدخل بياناتك.',
+      'بعد الانتهاء من تعبئة بياناتك, سو تصدير نسخة احتياطية.',
       'ابدأ باستخدام الفحص والمراجعة قبل تعبئة النماذج.'
     ],
     en: [
@@ -58,7 +59,7 @@ const ARCHIVE_CONTENT = [
         en: 'Important note'
       },
       text: {
-        ar: 'لا تختر ملف ZIP مباشرة من نافذة التثبيت. يجب فك الضغط أولاً واختيار المجلد الذي يحتوي على manifest.json.',
+        ar: 'لازم تفك الضغط عن الملف بعد تحميله. تعديل اسم المجلد قد يؤثر على الاداة',
         en: 'Do not select the ZIP file directly. Extract it first and select the folder containing manifest.json.'
       }
     }
